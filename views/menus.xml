@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Actions -->
+    <record id="action_school_student" model="ir.actions.act_window">
+        <field name="name">الطلاب</field>
+        <field name="res_model">school.student</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_school_teacher" model="ir.actions.act_window">
+        <field name="name">المعلمين</field>
+        <field name="res_model">school.teacher</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_school_subject" model="ir.actions.act_window">
+        <field name="name">المواد</field>
+        <field name="res_model">school.subject</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+       <record id="action_school_exam" model="ir.actions.act_window">
+        <field name="name">الاختبارات</field>
+        <field name="res_model">school.exam</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_school_exam_search"/>
+    </record>
+
+
+    <!-- Menus -->
+    <menuitem id="menu_school_root" name="إدارة المدرسة" sequence="10"/>
+    
+    <menuitem id="menu_school_students" name="الطلاب" parent="menu_school_root" action="action_school_student" sequence="10"/>
+    <menuitem id="menu_school_teachers" name="المعلمين" parent="menu_school_root" action="action_school_teacher" sequence="20"/>
+    <menuitem id="menu_school_subjects" name="المواد" parent="menu_school_root" action="action_school_subject" sequence="30"/>
+    <menuitem id="menu_school_exams" name="الاختبارات" parent="menu_school_root" action="action_school_exam" sequence="40"/>
+</odoo>

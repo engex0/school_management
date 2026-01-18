@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree view for exams list -->
+    <record id="view_school_exam_tree" model="ir.ui.view">
+        <field name="name">school.exam.tree</field>
+        <field name="model">school.exam</field>
+        <field name="arch" type="xml">
+            <tree string="الاختبارات">
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="subject_id"/>
+                <field name="score"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view with notebook for better data organization -->
+    <record id="view_school_exam_form" model="ir.ui.view">
+        <field name="name">school.exam.form</field>
+        <field name="model">school.exam</field>
+        <field name="arch" type="xml">
+            <form string="الاختبار">
+                <sheet>
+
+                    <!-- Main exam information -->
+                    <group>
+                        <field name="name"/>
+                        <field name="student_id"/>
+                    </group>
+
+                    <notebook>
+
+                        <!-- Exam details page -->
+                        <page string="تفاصيل الاختبار">
+                            <group>
+                                <field name="subject_id"/>
+                                <field name="teacher_id"/>
+                            </group>
+                        </page>
+
+                        <!-- Exam result page -->
+                        <page string="النتيجة">
+                            <group>
+                                <field name="score"/>
+                                <field name="state"/>
+                            </group>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search view for exams -->
+    <record id="view_school_exam_search" model="ir.ui.view">
+        <field name="name">school.exam.search</field>
+        <field name="model">school.exam</field>
+        <field name="arch" type="xml">
+            <search string="بحث الاختبارات">
+                <field name="name" string="عنوان الاختبار"/>
+                <field name="student_id"/>
+
+                <!-- Filters for exam result -->
+                <filter name="filter_pass" string="الناجحون" domain="[('state', '=', 'pass')]"/>
+                <filter name="filter_fail" string="الراسبون" domain="[('state', '=', 'fail')]"/>
+
+                <separator/>
+
+                <!-- Group by options -->
+                <group expand="0" string="التجميع حسب">
+                    <filter name="group_by_subject" string="المادة"
+                            context="{'group_by': 'subject_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>
